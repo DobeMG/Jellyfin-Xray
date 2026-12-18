@@ -195,7 +195,7 @@ public sealed class AnalysisService : IDisposable
         };
         if (cfg.LibraryIds.Length > 0)
         {
-            query.TopParentIds = cfg.LibraryIds.Select(Guid.Parse).ToArray();
+            query.TopParentIds = LibraryScope.TopParentIds(_library, cfg.LibraryIds);
         }
 
         return _library.GetItemList(query).Where(i => IsVideoWithPath(i) && Stamp(i).Exists).ToList();

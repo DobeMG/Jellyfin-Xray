@@ -77,7 +77,7 @@ public sealed partial class MusicService
         };
         if (cfg.MusicLibraryIds.Length > 0)
         {
-            query.TopParentIds = cfg.MusicLibraryIds.Select(Guid.Parse).ToArray();
+            query.TopParentIds = Services.LibraryScope.TopParentIds(_library, cfg.MusicLibraryIds);
         }
 
         var songs = _library.GetItemList(query).OfType<Audio>().Where(a => File.Exists(a.Path)).ToList();
